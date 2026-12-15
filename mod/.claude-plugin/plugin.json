@@ -1,0 +1,8 @@
+{
+  "name": "usage-limits-bar",
+  "version": "0.1.0",
+  "description": "Shows the 5-hour and weekly Claude plan limits above the prompt and saves them for the VS Code status bar extension",
+  "author": { "name": "pasqualloccaa" },
+  "license": "MIT",
+  "types": "./types/index.d.ts"
+}

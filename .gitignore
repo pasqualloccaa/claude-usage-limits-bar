@@ -1,0 +1,3 @@
+*.vsix
+.claude-plugin/types/
+mod/.claude-plugin/types/

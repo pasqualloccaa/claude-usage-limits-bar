@@ -1,0 +1,13 @@
+{
+  "name": "usage-limits-bar",
+  "displayName": "Claude usage limits bar",
+  "description": "Shows the Claude 5-hour and weekly plan limits in the VS Code status bar, read from the file the usage-limits-bar Claude Code mod writes.",
+  "version": "0.1.0",
+  "publisher": "pasqualloccaa",
+  "license": "MIT",
+  "repository": { "type": "git", "url": "https://github.com/pasqualloccaa/claude-usage-limits-bar" },
+  "engines": { "vscode": "^1.80.0" },
+  "main": "./extension.js",
+  "activationEvents": ["onStartupFinished"],
+  "contributes": {}
+}

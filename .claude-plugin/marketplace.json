@@ -1,0 +1,14 @@
+{
+  "name": "claude-usage-limits-bar",
+  "owner": {
+    "name": "pasqualloccaa"
+  },
+  "plugins": [
+    {
+      "name": "usage-limits-bar",
+      "source": "./mod",
+      "description": "Shows the 5-hour and weekly Claude plan limits above the prompt and saves them for the VS Code status bar extension"
+    }
+  ],
+  "description": "Claude plan limits (5-hour and weekly) above the prompt and in the VS Code status bar"
+}
