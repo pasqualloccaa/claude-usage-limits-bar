@@ -14,10 +14,10 @@ $manifest = @"
   </Metadata>
   <Installation><InstallationTarget Id="Microsoft.VisualStudio.Code"/></Installation>
   <Dependencies/>
-  <Assets><Asset Type="Microsoft.VisualStudio.Code.Manifest" Path="extension/package.json" Addressable="true"/></Assets>
+  <Assets><Asset Type="Microsoft.VisualStudio.Code.Manifest" Path="extension/package.json" Addressable="true"/><Asset Type="Microsoft.VisualStudio.Services.Content.Details" Path="extension/README.md" Addressable="true"/></Assets>
 </PackageManifest>
 "@
-$types = '<?xml version="1.0" encoding="utf-8"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension=".json" ContentType="application/json"/><Default Extension=".js" ContentType="application/javascript"/><Default Extension=".vsixmanifest" ContentType="text/xml"/></Types>'
+$types = '<?xml version="1.0" encoding="utf-8"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension=".json" ContentType="application/json"/><Default Extension=".js" ContentType="application/javascript"/><Default Extension=".vsixmanifest" ContentType="text/xml"/><Default Extension=".md" ContentType="text/markdown"/></Types>'
 
 Add-Type -AssemblyName System.IO.Compression, System.IO.Compression.FileSystem
 $out = Join-Path $dir "$($pkg.name)-$($pkg.version).vsix"
@@ -28,7 +28,7 @@ try {
     $w = New-Object System.IO.StreamWriter(($zip.CreateEntry($e[0])).Open())
     $w.Write($e[1]); $w.Dispose()
   }
-  foreach ($f in 'package.json', 'extension.js') {
+  foreach ($f in 'package.json', 'extension.js', 'README.md') {
     [void][System.IO.Compression.ZipFileExtensions]::CreateEntryFromFile($zip, (Join-Path $dir $f), "extension/$f")
   }
 } finally { $zip.Dispose() }

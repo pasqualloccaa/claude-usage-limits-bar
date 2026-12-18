@@ -1,11 +1,13 @@
 # Claude usage limits bar
 
-See how much of your Claude plan you have used, without typing `/usage`: the 5-hour limit and the weekly limit, with the time each one resets.
+See how much of your Claude plan you have used, without typing `/usage`: the 5-hour limit and the weekly limit, with the time each one resets. The VS Code extension shows the same for Codex.
 
 It comes in two parts that work together:
 
 - **A Claude Code mod** (`mod/`). It reads the limits that Claude Code already receives with every response, through the documented mod API (`session.measure`, `$.session.usage().rateLimits`). It shows them in a line above the prompt (`Claude limits · 5h 17% · 7d 56%`) and saves them to `~/.claude/usage-limits.json`.
 - **A VS Code extension** (`vscode/`). It reads that file and shows the same figures in the VS Code status bar (`5h 17% · 7d 56%`). Hover for the reset times. It turns yellow from 75% and red from 90%. It shows English or Italian, following the VS Code display language.
+
+- **Codex** needs nothing else. Codex already writes its 5-hour and weekly limits in its local session logs (`~/.codex/sessions`, or `$CODEX_HOME/sessions`), in the `rate_limits` of its `token_count` events. The extension reads the newest reading there and shows a second item (`Codex 5h 2% · 7d 0%`). That log format is not a documented interface: a Codex update can change it, and the item then disappears.
 
 No login token, no undocumented endpoint and no network call: the figures are the ones Claude Code itself reports.
 
@@ -47,7 +49,7 @@ pwsh vscode/build-vsix.ps1
 Then install it and reload the window:
 
 ```
-code --install-extension usage-limits-bar-0.1.0.vsix
+code --install-extension usage-limits-bar-0.2.0.vsix
 ```
 
 ## How fresh are the figures
