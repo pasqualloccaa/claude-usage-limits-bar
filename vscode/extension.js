@@ -56,7 +56,7 @@ function newestLogs(root, max = 20) {
   for (const y of desc(root)) for (const m of desc(path.join(root, y))) for (const d of desc(path.join(root, y, m))) {
     const dir = path.join(root, y, m, d);
     const files = desc(dir).filter(f => f.endsWith('.jsonl'))
-      .map(f => ({ f: path.join(dir, f), t: fs.statSync(path.join(dir, f)).mtimeMs }))
+      .map(f => { const st = fs.statSync(path.join(dir, f)); return { f: path.join(dir, f), t: st.mtimeMs, size: st.size }; })
       .sort((a, b) => b.t - a.t);
     for (const x of files) { out.push(x); if (out.length >= max) return out; }
   }
@@ -100,9 +100,10 @@ function activate(context) {
     show(claudeItem, 'Claude', 'Claude', claude);
 
     // Re-read the Codex logs only when the newest one changed; re-check the reset times every time.
+    // The size is in the key because Windows does not update the modified time of a file Codex keeps open.
     let logs = [];
     try { logs = newestLogs(codexRoot); } catch {}
-    const key = logs.length ? `${logs[0].f}|${logs[0].t}` : '';
+    const key = logs.length ? `${logs[0].f}|${logs[0].t}|${logs[0].size}` : '';
     if (key !== codexSeen) {
       codexSeen = key;
       codexLast = null;
