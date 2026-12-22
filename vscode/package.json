@@ -2,7 +2,7 @@
   "name": "usage-limits-bar",
   "displayName": "Claude and Codex usage limits bar",
   "description": "Shows the Claude and Codex 5-hour and weekly plan limits in the VS Code status bar.",
-  "version": "0.2.1",
+  "version": "0.2.3",
   "publisher": "pasqualloccaa",
   "license": "MIT",
   "repository": {

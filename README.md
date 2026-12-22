@@ -49,7 +49,7 @@ pwsh vscode/build-vsix.ps1
 Then install it and reload the window:
 
 ```
-code --install-extension usage-limits-bar-0.2.1.vsix
+code --install-extension usage-limits-bar-0.2.3.vsix
 ```
 
 ## How fresh are the figures
